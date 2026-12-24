@@ -44,7 +44,7 @@ Docker build
   └─ copies docker/ runtime glue
 ```
 
-The current pinned source is QwenPaw commit `ee58cb1a64f2b21e825c525f73dc44bc7941edea` with source version `2.3.0.post1`. Its console bundle is built from the same commit on a GitHub runner and checksum-verified before the source tree is installed; upstream product source is still fetched rather than vendored.
+The current pinned source is QwenPaw commit `48ed7eb7d51e12642b46d2e293d85363af9b828b` with source version `2.3.1`. Its console bundle is built from the same commit on a GitHub runner and checksum-verified before the source tree is installed; upstream product source is still fetched rather than vendored.
 
 ## Persistence Boundary
 

@@ -47,7 +47,7 @@ QWENPAW_CONSOLE_BUNDLE_SHA256  console artifact checksum
 UV_VERSION                     uv installer version
 ```
 
-The default build pins upstream QwenPaw commit `ee58cb1a64f2b21e825c525f73dc44bc7941edea`, expects source version `2.3.0.post1`, and consumes the console bundle whose URL contains the same full SHA and whose SHA-256 is `d90b222a2390b277c70bbbc5f49cd7050e336d160d0a7ab5af248abd1f08b50e`. If the source commit changes, rebuild and repin the companion console bundle as well as the expected source version, then use `scripts/check-qwenpaw-pins.py` to verify the source and bundle together. `scripts/build-console-bundle.sh` and the manual `build-console-bundle` workflow are the paired build evidence; neither changes the lane.
+The default build pins upstream QwenPaw commit `48ed7eb7d51e12642b46d2e293d85363af9b828b`, expects source version `2.3.1`, and consumes the console bundle whose URL contains the same full SHA and whose SHA-256 is `e4e2ff9d5c89bc74dae9892925e0820d4f4b27953db9911887550857d9c2c9ed`. If the source commit changes, rebuild and repin the companion console bundle as well as the expected source version, then use `scripts/check-qwenpaw-pins.py` to verify the source and bundle together. `scripts/build-console-bundle.sh` and the manual `build-console-bundle` workflow are the paired build evidence; neither changes the lane.
 
 ## Shared Runtime Contract
 

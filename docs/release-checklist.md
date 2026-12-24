@@ -10,10 +10,11 @@ bash scripts/validate-hfs-contract.sh
 git diff --check
 ```
 
-For release pin changes, also run the networked check:
+For a stable release, verify the tag resolves to the pinned commit and check the source and console archive over the network. Add `--require-upstream-main` only for a release that explicitly tracks the development branch.
 
 ```bash
-python3 scripts/check-qwenpaw-pins.py --require-upstream-main
+test "$(gh api repos/agentscope-ai/QwenPaw/commits/v2.3.1 --jq .sha)" = "$(sed -n 's/^ARG QWENPAW_SOURCE_REF=//p' Dockerfile)"
+python3 scripts/check-qwenpaw-pins.py
 ```
 
 For a candidate repository release, first commit the reviewed change and verify the exact
@@ -62,10 +63,10 @@ Record:
 ```text
 BASE_IMAGE_REF=node:22-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
 QWENPAW_SOURCE_REPO=https://github.com/agentscope-ai/QwenPaw.git
-QWENPAW_SOURCE_REF=ee58cb1a64f2b21e825c525f73dc44bc7941edea
-QWENPAW_SOURCE_VERSION=2.3.0.post1
-QWENPAW_CONSOLE_BUNDLE_URL=https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-ee58cb1a/qwenpaw-console-ee58cb1a64f2b21e825c525f73dc44bc7941edea.tar.gz
-QWENPAW_CONSOLE_BUNDLE_SHA256=d90b222a2390b277c70bbbc5f49cd7050e336d160d0a7ab5af248abd1f08b50e
+QWENPAW_SOURCE_REF=48ed7eb7d51e12642b46d2e293d85363af9b828b
+QWENPAW_SOURCE_VERSION=2.3.1
+QWENPAW_CONSOLE_BUNDLE_URL=https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-48ed7eb7/qwenpaw-console-48ed7eb7d51e12642b46d2e293d85363af9b828b.tar.gz
+QWENPAW_CONSOLE_BUNDLE_SHA256=e4e2ff9d5c89bc74dae9892925e0820d4f4b27953db9911887550857d9c2c9ed
 UV_VERSION=0.7.20
 ```
 
@@ -74,10 +75,10 @@ UV_VERSION=0.7.20
 ```bash
 docker build \
   --build-arg BASE_IMAGE_REF='node:22-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3' \
-  --build-arg QWENPAW_SOURCE_REF='ee58cb1a64f2b21e825c525f73dc44bc7941edea' \
-  --build-arg QWENPAW_SOURCE_VERSION='2.3.0.post1' \
-  --build-arg QWENPAW_CONSOLE_BUNDLE_URL='https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-ee58cb1a/qwenpaw-console-ee58cb1a64f2b21e825c525f73dc44bc7941edea.tar.gz' \
-  --build-arg QWENPAW_CONSOLE_BUNDLE_SHA256='d90b222a2390b277c70bbbc5f49cd7050e336d160d0a7ab5af248abd1f08b50e' \
+  --build-arg QWENPAW_SOURCE_REF='48ed7eb7d51e12642b46d2e293d85363af9b828b' \
+  --build-arg QWENPAW_SOURCE_VERSION='2.3.1' \
+  --build-arg QWENPAW_CONSOLE_BUNDLE_URL='https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-48ed7eb7/qwenpaw-console-48ed7eb7d51e12642b46d2e293d85363af9b828b.tar.gz' \
+  --build-arg QWENPAW_CONSOLE_BUNDLE_SHA256='e4e2ff9d5c89bc74dae9892925e0820d4f4b27953db9911887550857d9c2c9ed' \
   --build-arg UV_VERSION='0.7.20' \
   -t qwenpaw-all-in-one-hfs:release .
 ```

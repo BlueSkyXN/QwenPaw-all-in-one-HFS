@@ -26,14 +26,14 @@ Current default source pins:
 ```text
 BASE_IMAGE_REF=node:22-slim@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3
 QWENPAW_SOURCE_REPO=https://github.com/agentscope-ai/QwenPaw.git
-QWENPAW_SOURCE_REF=ee58cb1a64f2b21e825c525f73dc44bc7941edea
-QWENPAW_SOURCE_VERSION=2.3.0.post1
-QWENPAW_CONSOLE_BUNDLE_URL=https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-ee58cb1a/qwenpaw-console-ee58cb1a64f2b21e825c525f73dc44bc7941edea.tar.gz
-QWENPAW_CONSOLE_BUNDLE_SHA256=d90b222a2390b277c70bbbc5f49cd7050e336d160d0a7ab5af248abd1f08b50e
+QWENPAW_SOURCE_REF=48ed7eb7d51e12642b46d2e293d85363af9b828b
+QWENPAW_SOURCE_VERSION=2.3.1
+QWENPAW_CONSOLE_BUNDLE_URL=https://github.com/BlueSkyXN/QwenPaw-all-in-one-HFS/releases/download/qwenpaw-console-48ed7eb7/qwenpaw-console-48ed7eb7d51e12642b46d2e293d85363af9b828b.tar.gz
+QWENPAW_CONSOLE_BUNDLE_SHA256=e4e2ff9d5c89bc74dae9892925e0820d4f4b27953db9911887550857d9c2c9ed
 UV_VERSION=0.7.20
 ```
 
-The source ref is an immutable snapshot of upstream `main`. The console URL must contain that same full SHA, and the checksum must match the downloaded archive. These are Dockerfile implementation pins, not HFS manifest fields. `scripts/check-qwenpaw-pins.py` verifies the source and companion bundle; `scripts/build-console-bundle.sh` plus the manual bundle workflow produce the paired console output when needed. The bundle does not make this source-lane port an artifact-lane deployment. Use `python3 scripts/check-qwenpaw-pins.py --require-upstream-main` only during an explicitly requested networked release check; the package version alone cannot distinguish later commits that retain the same version string.
+The source ref pins the official [QwenPaw v2.3.1 release](https://github.com/agentscope-ai/QwenPaw/releases/tag/v2.3.1) to its full commit SHA. The console URL must contain that same full SHA, and the checksum must match the downloaded archive. These are Dockerfile implementation pins, not HFS manifest fields. `scripts/check-qwenpaw-pins.py` verifies the source and companion bundle; `scripts/build-console-bundle.sh` plus the manual bundle workflow produce the paired console output when needed. The bundle does not make this source-lane port an artifact-lane deployment. Use `--require-upstream-main` only when targeting the current upstream development branch. For a stable release, compare the pinned commit with the release tag.
 
 ## Runtime Variables
 
